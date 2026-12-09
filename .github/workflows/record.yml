@@ -1,0 +1,84 @@
+name: record-ios-simulator
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  record:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+      - name: Expo prebuild iOS
+        run: npx expo prebuild --platform ios --no-install
+      - name: Pod install
+        working-directory: ios
+        run: pod install
+      - name: Build simulator app (Release, embedded bundle)
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(basename "$WS" .xcworkspace)
+          echo "workspace=$WS scheme=$SCHEME"
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -20
+          APP=$(find build -name '*.app' -path '*Release-iphonesimulator*' | head -1)
+          echo "APP=$APP" >> "$GITHUB_ENV"
+          ls -la "$APP"
+      - name: Boot simulator
+        run: |
+          xcrun simctl list devices available | grep -i iphone | head -20
+          UDID=$(xcrun simctl list devices available --json | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          cands=[]
+          for runtime,devs in d.items():
+              if 'iOS' not in runtime: continue
+              for dev in devs:
+                  if dev.get('isAvailable') and 'iPhone' in dev['name']:
+                      cands.append((runtime,dev['name'],dev['udid']))
+          cands.sort(reverse=True)
+          print(cands[0][2])
+          print(cands[0][1], file=sys.stderr)
+          ")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install booted "$APP"
+      - name: Install Maestro
+        run: |
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Record + run flow
+        run: |
+          maestro --version
+          xcrun simctl io booted recordVideo --codec=h264 --force demo.mp4 &
+          REC_PID=$!
+          sleep 2
+          set +e
+          maestro test .maestro/walkthrough.yaml
+          MAESTRO_EXIT=$?
+          set -e
+          sleep 1
+          kill -INT $REC_PID || true
+          wait $REC_PID || true
+          ls -la demo.mp4
+          exit $MAESTRO_EXIT
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-recording
+          path: |
+            demo.mp4
+            *.png
+          if-no-files-found: warn

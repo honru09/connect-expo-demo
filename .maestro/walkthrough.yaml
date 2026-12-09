@@ -1,0 +1,114 @@
+appId: com.honru09.connectdemo
+---
+- launchApp
+- assertVisible: "Discover"
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 10000
+    optional: true
+# partial drag -> springs back
+- swipe:
+    start: 50%, 42%
+    end: 66%, 42%
+    duration: 900
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 6000
+    optional: true
+# swipe right -> connect (Maya)
+- swipe:
+    start: 18%, 42%
+    end: 88%, 42%
+    duration: 700
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 7000
+    optional: true
+# partial drag left -> springs back
+- swipe:
+    start: 50%, 42%
+    end: 34%, 42%
+    duration: 900
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 6000
+    optional: true
+# swipe left -> pass (Ken)
+- swipe:
+    start: 82%, 42%
+    end: 12%, 42%
+    duration: 700
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 8000
+    optional: true
+# tap card -> Sofia profile
+- tapOn: "Sofia Rossi, 26"
+- assertVisible: "Report Sofia"
+- takeScreenshot: profile
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 9000
+    optional: true
+# report
+- tapOn: "Report Sofia"
+- assertVisible: "Harassment"
+- takeScreenshot: report-sheet
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 8000
+    optional: true
+- tapOn: "Harassment"
+- assertVisible: "Report submitted"
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 8000
+    optional: true
+- tapOn: "OK"
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 5000
+    optional: true
+# block
+- tapOn: "Block Sofia"
+- assertVisible: "Keep my account|Cancel"
+- takeScreenshot: block-alert
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 7000
+    optional: true
+- tapOn: "Block"
+- assertVisible: "Discover"
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 6000
+    optional: true
+# settings + delete
+- tapOn: "Settings"
+- assertVisible: "Delete account"
+- takeScreenshot: settings
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 9000
+    optional: true
+- tapOn: "Delete account"
+- assertVisible: "Keep my account"
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 8000
+    optional: true
+- tapOn:
+    text: "Delete account"
+    index: 1
+- assertVisible: "Yes, delete"
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 7000
+    optional: true
+- tapOn: "Yes, delete"
+- assertVisible: "Account deleted"
+- takeScreenshot: deleted
+- extendedWaitUntil:
+    visible: "ZZZ_WAIT_MARKER"
+    timeout: 10000
+    optional: true
