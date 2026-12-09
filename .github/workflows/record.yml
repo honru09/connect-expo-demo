@@ -6,6 +6,8 @@ on:
 jobs:
   record:
     runs-on: macos-latest
+    env:
+      TZ: Asia/Tokyo
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +38,9 @@ jobs:
           ls -la "$APP"
       - name: Boot simulator
         run: |
+          sudo systemsetup -settimezone Asia/Tokyo || true
+          export TZ=Asia/Tokyo
+          date
           xcrun simctl list devices available | grep -i iphone | head -20
           UDID=$(xcrun simctl list devices available --json | python3 -c "
           import json,sys
@@ -62,6 +67,9 @@ jobs:
         run: |
           maestro --version
           maestro test .maestro/warmup.yaml
+          JST_NOW=$(TZ=Asia/Tokyo date +%H:%M)
+          echo "status bar JST $JST_NOW"
+          xcrun simctl status_bar booted override --time "$JST_NOW" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
           xcrun simctl io booted recordVideo --codec=h264 --force demo.mp4 &
           REC_PID=$!
           sleep 2

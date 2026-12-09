@@ -4,99 +4,99 @@ appId: com.honru09.connectdemo
 - assertVisible: "Discover"
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 6500
+    timeout: 22000
     optional: true
-# partial drag -> springs back
+# partial drag -> springs back (narration: drag)
 - swipe:
     start: 50%, 42%
     end: 66%, 42%
     duration: 900
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 3900
+    timeout: 4000
     optional: true
-# swipe right -> connect (Maya)
+# swipe right -> connect (Maya) (narration: flies off screen)
 - swipe:
     start: 18%, 42%
     end: 88%, 42%
     duration: 700
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 4550
+    timeout: 1500
     optional: true
-# partial drag left -> springs back
+# partial drag left -> springs back (narration: springs right back)
 - swipe:
     start: 50%, 42%
     end: 34%, 42%
     duration: 900
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 3900
+    timeout: 2000
     optional: true
-# swipe left -> pass (Ken)
+# swipe left -> pass (Ken) (narration: left passes)
 - swipe:
     start: 82%, 42%
     end: 12%, 42%
     duration: 700
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 5200
+    timeout: 16000
     optional: true
-# tap card -> Sofia profile
+# tap card -> Sofia profile (narration: tap a card)
 - tapOn:
     point: 50%, 35%
 - assertVisible: "Report Sofia"
 - takeScreenshot: profile
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 5850
+    timeout: 9000
     optional: true
-# report
+# report (narration: tapping report)
 - tapOn: "Report Sofia"
 - assertVisible: "Harassment"
 - takeScreenshot: report-sheet
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 5200
+    timeout: 5000
     optional: true
 - tapOn: "Harassment"
 - assertVisible: "Report submitted"
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 5200
+    timeout: 5000
     optional: true
 - tapOn: "OK"
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 3250
+    timeout: 8000
     optional: true
-# block
+# block (narration: and then block)
 - tapOn: "Block Sofia"
 - assertVisible: "Keep my account|Cancel"
 - takeScreenshot: block-alert
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 4550
+    timeout: 6000
     optional: true
 - tapOn: "Block"
 - assertVisible: "Discover"
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 3900
+    timeout: 3500
     optional: true
-# settings + delete
+# settings (narration: finally, account deletion lives in Settings)
 - tapOn: "Settings"
 - assertVisible: "Delete account"
 - takeScreenshot: settings
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 5850
+    timeout: 9000
     optional: true
 - tapOn: "Delete account"
 - assertVisible: "Keep my account"
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 5200
+    timeout: 9000
     optional: true
 - tapOn:
     text: "Delete account"
@@ -104,12 +104,12 @@ appId: com.honru09.connectdemo
 - assertVisible: "Yes, delete"
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 4550
+    timeout: 14000
     optional: true
 - tapOn: "Yes, delete"
 - assertVisible: "Account deleted"
 - takeScreenshot: deleted
 - extendedWaitUntil:
     visible: "ZZZ_WAIT_MARKER"
-    timeout: 6500
+    timeout: 13000
     optional: true
