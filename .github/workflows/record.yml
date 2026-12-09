@@ -61,6 +61,7 @@ jobs:
       - name: Record + run flow
         run: |
           maestro --version
+          maestro test .maestro/warmup.yaml
           xcrun simctl io booted recordVideo --codec=h264 --force demo.mp4 &
           REC_PID=$!
           sleep 2

@@ -1,0 +1,4 @@
+appId: com.honru09.connectdemo
+---
+- launchApp
+- assertVisible: "Discover"
